@@ -97,8 +97,7 @@ Additionally, 11 customer IDs in the revenue report have no completed purchases.
 - Found four customer IDs absent from the customer master across order statuses; three were associated with completed transactions.
 - Reconciled completed-order revenue before and after a `LEFT JOIN` to customer data: **426 distinct completed orders**, **844 order-item rows**, and **309,043.1395 net sales** on both sides, with a zero difference.
 - Checked that raw order-item identifiers were represented in the cleaned view.
-
-**Important limitation:** A single `CASE`-based primary-quality-issue label shows only the first matching issue for a row; it does not count all simultaneous problems. Financial reconciliation at aggregate level is a control, not proof that every row is error-free.
+**Data-quality improvement:** Separate `CASE` expressions are used to independently identify missing customer references, customer regions, email addresses, and transaction discounts. This allows multiple issues to be flagged for the same transaction, rather than returning only the first matching issue. Missing customer records are distinguished from missing customer attributes. Aggregate financial reconciliation is a validation control, not proof that every individual record is error-free.
 
 ## Business recommendations
 
